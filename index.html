@@ -199,6 +199,41 @@ p  { margin: 0; }
 .btn-outline { border-color: var(--forest); color: var(--forest); background: transparent; }
 .btn-outline:hover { background: var(--forest); color: #fff; }
 
+/* ══ TOP UTILITY BAR ═════════════════════════════════════════
+   Slim dark strip above the main header: phone + Staff Email.
+   Scrolls away with the page; the main header below stays sticky.
+   ══════════════════════════════════════════════════════════════ */
+.topbar {
+  background: var(--forest-deep);
+  font-family: var(--sub); font-size: 0.74rem; letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(199,175,120,0.14);
+}
+.topbar-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--s3); padding: 7px 0;
+}
+.topbar-note { color: rgba(245,239,230,0.62); font-weight: 500; }
+.topbar-links { display: flex; align-items: center; gap: var(--s3); margin-left: auto; }
+.topbar a {
+  display: inline-flex; align-items: center; gap: 7px;
+  color: var(--gold-light); text-decoration: none; font-weight: 600;
+  transition: color .2s ease, background .2s ease, border-color .2s ease;
+}
+.topbar a:hover { color: #fff; }
+.topbar svg { display: inline-block; width: 14px; height: 14px; flex-shrink: 0; }
+.topbar-sep { width: 1px; height: 12px; background: rgba(199,175,120,0.3); }
+/* Staff Email — small outlined pill, matches the service-area tags */
+.topbar a.topbar-staff {
+  border: 1px solid rgba(199,175,120,0.4); border-radius: 999px;
+  padding: 3px 13px;
+}
+.topbar a.topbar-staff:hover { background: rgba(199,175,120,0.16); border-color: var(--gold-light); }
+@media (max-width: 720px) {
+  .topbar-note { display: none; }
+  .topbar-sep { display: none; }
+  .topbar-links { width: 100%; justify-content: space-between; margin-left: 0; }
+}
+
 /* ══ HEADER ══════════════════════════════════════════════════ */
 header {
   position: sticky; top: 0; z-index: 50;
@@ -743,6 +778,27 @@ footer a:hover { color: var(--gold-light); }
      TO CHANGE NAV LINKS: edit the <a href="..."> elements below.
      Keep href values matching section id attributes.
      ══════════════════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════════════════
+     TOP UTILITY BAR — phone number + Staff Email login link
+     TO CHANGE THE STAFF LINK: edit the href in .topbar-staff
+     ══════════════════════════════════════════════════════════ -->
+<div class="topbar">
+  <div class="wrap topbar-row">
+    <span class="topbar-note">Licensed Texas HCS Provider &middot; Houston, TX</span>
+    <div class="topbar-links">
+      <a href="tel:18323354098">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        (832) 335-4098
+      </a>
+      <span class="topbar-sep" aria-hidden="true"></span>
+      <a href="https://mail.google.com/a/integratedsycamore.com" target="_blank" rel="noopener" class="topbar-staff" title="For Sycamore Group employees only">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Staff Login
+      </a>
+    </div>
+  </div>
+</div>
+
 <!-- ══ HEADER ════════════════════════════════════════════════ -->
 <header>
   <div class="wrap nav-row">
@@ -771,15 +827,11 @@ footer a:hover { color: var(--gold-light); }
           <span class="nav-call-number">(832) 335-4098</span>
         </a>
         <a href="#contact" class="nav-cta">Request Consultation</a>
+        <a href="https://mail.google.com/a/integratedsycamore.com" target="_blank" rel="noopener">Staff Login</a>
       </div>
     </nav>
 
     <div class="nav-actions">
-      <a href="tel:18323354098" class="nav-call">
-        <span class="nav-call-label">Call us</span>
-        <span class="nav-call-number">(832) 335-4098</span>
-      </a>
-      <div class="nav-divider" aria-hidden="true"></div>
       <a href="#contact" class="nav-cta">Request Consultation</a>
     </div>
   </div>
@@ -1147,7 +1199,6 @@ footer a:hover { color: var(--gold-light); }
         <a href="#areas">Service Area</a>
         <a href="#faq">FAQs</a>
         <a href="#contact">Contact</a>
-        <a href="https://mail.google.com/a/integratedsycamore.com" target="_blank" rel="noopener">Staff Email</a>
       </div>
       <div class="footer-col">
         <h5>Get Started</h5>
